@@ -28,7 +28,10 @@ Bei komplexer Fachlogik oder mehreren Adaptern (REST + Messaging + Batch) bietet
 
 ## Packagestruktur
 
-Basis-Package: `com.example.restapp` (anpassen, z. B. an deine Domain).
+Basis-Package: `com.birol.lernwas.dpattern`. Beispiel-Domäne: `Customer` (im Code als Referenz umgesetzt).
+Die älteren Pattern-Beispiele (`singleton`, `dpbirol`) liegen unverändert daneben.
+
+Technologie: Open Liberty (Jakarta EE 10, WAR), MySQL, JPA.
 
 ```
 restapp/
@@ -128,6 +131,19 @@ CustomerResource  ──►  CustomerService  ──►  CustomerRepository  ─
 
 Namenskonvention: `<Klasse>Test` für Unit-Tests, `<Klasse>IT` für Integrationstests (Maven Failsafe).
 
+## Bauen, testen, starten
+
+```bash
+mvn test                      # Unit-Tests
+mvn liberty:dev               # Open Liberty im Dev-Modus (Port 9080)
+```
+
+MySQL-Verbindung über Liberty-Variablen (Defaults in `src/main/liberty/config/server.xml`):
+`db.host`, `db.port`, `db.name`, `db.user`, `db.password`, z. B. `mvn liberty:dev -Ddb.host=localhost`.
+Die Datenbank `dpattern` muss existieren; die Tabelle wird beim Start angelegt (nur für Entwicklung).
+
+Beispiel: `curl -X POST localhost:9080/api/customers -H 'Content-Type: application/json' -d '{"name":"Max","email":"max@example.com"}'`
+
 ## Einrichtung in IntelliJ
 
 1. *File → New → Project from Existing Sources…* → `pom.xml` wählen (Maven-Projekt).
@@ -137,6 +153,6 @@ Namenskonvention: `<Klasse>Test` für Unit-Tests, `<Klasse>IT` für Integrations
 
 ## Annahmen
 
-- Runtime ist ein Jakarta-EE-10-Container (z. B. WildFly, Payara, Open Liberty) oder Quarkus/Helidon mit Jakarta-APIs.
-- Persistenz über JPA (Jakarta Persistence); Mapping manuell oder mit MapStruct.
+- Runtime ist Open Liberty mit Jakarta EE 10 (Java 21).
+- Persistenz über JPA (Jakarta Persistence) mit MySQL; Mapping manuell oder mit MapStruct.
 - Einzelnes Maven-Modul. Bei wachsender Größe kann man die Schichten in Maven-Module aufteilen (`api`, `service`, `domain`, `persistence`).

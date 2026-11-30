@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="dpattern">
+
+	<featureManager>
+		<feature>restfulWS-3.1</feature>
+		<feature>jsonb-3.0</feature>
+		<feature>cdi-4.0</feature>
+		<feature>persistence-3.1</feature>
+		<feature>beanValidation-3.0</feature>
+	</featureManager>
+
+	<variable name="http.port" defaultValue="9080"/>
+	<variable name="https.port" defaultValue="9443"/>
+	<variable name="db.host" defaultValue="localhost"/>
+	<variable name="db.port" defaultValue="3306"/>
+	<variable name="db.name" defaultValue="dpattern"/>
+	<variable name="db.user" defaultValue="dpattern"/>
+	<variable name="db.password" defaultValue="dpattern"/>
+
+	<httpEndpoint id="defaultHttpEndpoint" host="*"
+				  httpPort="${http.port}" httpsPort="${https.port}"/>
+
+	<webApplication location="dpattern.war" contextRoot="/"/>
+
+	<!-- MySQL DataSource, JNDI-Name wird in persistence.xml referenziert -->
+	<library id="mysqlLib">
+		<fileset dir="${server.config.dir}/jdbc" includes="mysql-connector-j-*.jar"/>
+	</library>
+
+	<dataSource id="mysqlDS" jndiName="jdbc/mysql">
+		<jdbcDriver libraryRef="mysqlLib"/>
+		<properties
+				serverName="${db.host}"
+				portNumber="${db.port}"
+				databaseName="${db.name}"
+				user="${db.user}"
+				password="${db.password}"/>
+	</dataSource>
+</server>
