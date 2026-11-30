@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: dpattern
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/customers
+    envVars:
+      - key: db_host
+        fromDatabase:
+          name: dpattern-db
+          property: host
+      - key: db_port
+        fromDatabase:
+          name: dpattern-db
+          property: port
+      - key: db_name
+        fromDatabase:
+          name: dpattern-db
+          property: database
+      - key: db_user
+        fromDatabase:
+          name: dpattern-db
+          property: user
+      - key: db_password
+        fromDatabase:
+          name: dpattern-db
+          property: password
+
+databases:
+  - name: dpattern-db
+    plan: free
+    databaseName: dpattern
+    user: dpattern

@@ -31,7 +31,7 @@ Bei komplexer Fachlogik oder mehreren Adaptern (REST + Messaging + Batch) bietet
 Basis-Package: `com.birol.lernwas.dpattern`. Beispiel-Domäne: `Customer` (im Code als Referenz umgesetzt).
 Die älteren Pattern-Beispiele (`singleton`, `dpbirol`) liegen unverändert daneben.
 
-Technologie: Open Liberty (Jakarta EE 10, WAR), MySQL, JPA.
+Technologie: Open Liberty (Jakarta EE 10, WAR), PostgreSQL, JPA.
 
 ```
 restapp/
@@ -138,7 +138,7 @@ mvn test                      # Unit-Tests
 mvn liberty:dev               # Open Liberty im Dev-Modus (Port 9080)
 ```
 
-MySQL-Verbindung über Liberty-Variablen (Defaults in `src/main/liberty/config/server.xml`):
+PostgreSQL-Verbindung über Liberty-Variablen (Defaults in `src/main/liberty/config/server.xml`):
 `db.host`, `db.port`, `db.name`, `db.user`, `db.password`, z. B. `mvn liberty:dev -Ddb.host=localhost`.
 Die Datenbank `dpattern` muss existieren; die Tabelle wird beim Start angelegt (nur für Entwicklung).
 
@@ -154,5 +154,5 @@ Beispiel: `curl -X POST localhost:9080/api/customers -H 'Content-Type: applicati
 ## Annahmen
 
 - Runtime ist Open Liberty mit Jakarta EE 10 (Java 21).
-- Persistenz über JPA (Jakarta Persistence) mit MySQL; Mapping manuell oder mit MapStruct.
+- Persistenz über JPA (Jakarta Persistence) mit PostgreSQL; Mapping manuell oder mit MapStruct.
 - Einzelnes Maven-Modul. Bei wachsender Größe kann man die Schichten in Maven-Module aufteilen (`api`, `service`, `domain`, `persistence`).

@@ -5,7 +5,7 @@
 			 version="3.1">
 
 	<persistence-unit name="dpatternPU" transaction-type="JTA">
-		<jta-data-source>jdbc/mysql</jta-data-source>
+		<jta-data-source>jdbc/db</jta-data-source>
 		<class>com.birol.lernwas.dpattern.domain.model.Customer</class>
 		<properties>
 			<!-- Nur für Entwicklung: Tabellen automatisch anlegen/erweitern -->

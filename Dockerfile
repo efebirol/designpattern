@@ -1,10 +1,10 @@
-# ---- Build: WAR + MySQL-Treiber ----
+# ---- Build: WAR + PostgreSQL-Treiber ----
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml .
 COPY src ./src
 RUN mvn -B -DskipTests package \
- && mvn -B dependency:copy -Dartifact=com.mysql:mysql-connector-j:8.4.0 -DoutputDirectory=/build/jdbc
+ && mvn -B dependency:copy -Dartifact=org.postgresql:postgresql:42.7.3 -DoutputDirectory=/build/jdbc
 
 # ---- Runtime: Open Liberty ----
 FROM icr.io/appcafe/open-liberty:kernel-slim-java21-openj9-ubi

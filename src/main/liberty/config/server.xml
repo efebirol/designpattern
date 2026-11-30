@@ -12,7 +12,7 @@
 	<variable name="http.port" defaultValue="9080"/>
 	<variable name="https.port" defaultValue="9443"/>
 	<variable name="db.host" defaultValue="localhost"/>
-	<variable name="db.port" defaultValue="3306"/>
+	<variable name="db.port" defaultValue="5432"/>
 	<variable name="db.name" defaultValue="dpattern"/>
 	<variable name="db.user" defaultValue="dpattern"/>
 	<variable name="db.password" defaultValue="dpattern"/>
@@ -22,14 +22,14 @@
 
 	<webApplication location="dpattern.war" contextRoot="/"/>
 
-	<!-- MySQL DataSource, JNDI-Name wird in persistence.xml referenziert -->
-	<library id="mysqlLib">
-		<fileset dir="${server.config.dir}/jdbc" includes="mysql-connector-j-*.jar"/>
+	<!-- PostgreSQL DataSource, JNDI-Name wird in persistence.xml referenziert -->
+	<library id="pgLib">
+		<fileset dir="${server.config.dir}/jdbc" includes="postgresql-*.jar"/>
 	</library>
 
-	<dataSource id="mysqlDS" jndiName="jdbc/mysql">
-		<jdbcDriver libraryRef="mysqlLib"/>
-		<properties
+	<dataSource id="pgDS" jndiName="jdbc/db">
+		<jdbcDriver libraryRef="pgLib"/>
+		<properties.postgresql
 				serverName="${db.host}"
 				portNumber="${db.port}"
 				databaseName="${db.name}"
